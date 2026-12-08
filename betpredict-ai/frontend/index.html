@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0a">
+  <title>BetPredict AI — Match Signals</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="BetPredict AI home"><span class="brand-mark">B</span> BETPREDICT<span class="brand-ai">AI</span></a>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-view="predict-view">Predict</button>
+      <button class="nav-link" data-view="history-view">Signal history</button>
+      <button class="nav-link" data-view="admin-view">Admin / train</button>
+    </nav>
+    <span class="status"><i></i> OFFLINE DEMO</span>
+  </header>
+
+  <main>
+    <section class="view active" id="predict-view">
+      <div class="hero">
+        <p class="eyebrow">DATA-LED MATCH INSIGHTS</p>
+        <h1>Make your next move<br><span>with a clearer signal.</span></h1>
+        <p class="hero-copy">Choose a fixture. Our demo model weighs form, team strength and expected goals to find a value signal.</p>
+      </div>
+      <section class="panel predictor-panel">
+        <div class="section-title"><div><p class="eyebrow">MATCH ANALYSIS</p><h2>Build your fixture</h2></div><span class="step-tag">01 / FIXTURE</span></div>
+        <form id="prediction-form">
+          <label>League<select name="league" required>
+            <option>Premier League</option><option>La Liga</option><option>PSL</option><option>Champions League</option><option>Serie A</option>
+          </select></label>
+          <div class="team-grid">
+            <label>Home team<input name="home_team" value="Arsenal" placeholder="e.g. Arsenal" required minlength="2" maxlength="100"></label>
+            <div class="versus">VS</div>
+            <label>Away team<input name="away_team" value="Chelsea" placeholder="e.g. Chelsea" required minlength="2" maxlength="100"></label>
+          </div>
+          <label>Match date<input name="match_date" type="date" required></label>
+          <button class="primary-button" type="submit"><span>GENERATE SIGNAL</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </section>
+      <section class="panel result-panel hidden" id="result-panel" aria-live="polite">
+        <div class="result-top"><p class="eyebrow">YOUR MATCH SIGNAL</p><span class="live-dot">MODEL RESPONSE</span></div>
+        <h2 class="signal" id="signal-text"></h2>
+        <p class="result-match" id="result-match"></p>
+        <div class="reason-box"><span>WHY THIS SIGNAL</span><p id="reason-text"></p></div>
+        <p class="stake">Suggested Stake <strong>2% of bankroll</strong></p>
+      </section>
+      <p class="disclaimer">Predictions are for informational purposes only. No guarantee of winning. Bet responsibly. 18+</p>
+    </section>
+
+    <section class="view" id="history-view">
+      <div class="hero compact"><p class="eyebrow">YOUR TRACK RECORD</p><h1>Signal <span>history.</span></h1><p class="hero-copy">Review recent signals and settled results.</p></div>
+      <div class="stats-row"><article class="stat-card"><span>SETTLED WIN RATE</span><strong id="win-rate">—</strong></article><article class="stat-card"><span>SETTLED SIGNALS</span><strong id="settled-count">0</strong></article></div>
+      <section class="panel history-panel"><div class="section-title"><h2>Recent signals</h2><button class="text-button" id="refresh-history">Refresh ↻</button></div><div class="table-wrap"><table><thead><tr><th>FIXTURE</th><th>SIGNAL</th><th>RESULT</th><th>DATE</th></tr></thead><tbody id="history-body"><tr><td colspan="4" class="empty-state">No signals yet. Generate one to get started.</td></tr></tbody></table></div></section>
+    </section>
+
+    <section class="view" id="admin-view">
+      <div class="hero compact"><p class="eyebrow">MODEL MANAGEMENT</p><h1>Admin <span>tools.</span></h1><p class="hero-copy">Retrain the demo model using the included fictional sample dataset.</p></div>
+      <section class="panel train-panel"><div class="train-icon">⌁</div><div><h2>Retrain prediction model</h2><p>Uses the bundled offline sample fixtures. This data is synthetic and should not be used as evidence of real-world performance.</p></div><button class="primary-button" id="train-button">RETRAIN MODEL <span aria-hidden="true">↗</span></button><p class="train-status" id="train-status" aria-live="polite"></p></section>
+      <p class="disclaimer">Predictions are for informational purposes only. No guarantee of winning. Bet responsibly. 18+</p>
+    </section>
+  </main>
+  <footer><span>BETPREDICT<span class="brand-ai">AI</span></span><span>For entertainment and informational use · 18+</span></footer>
+</body>
+</html>
